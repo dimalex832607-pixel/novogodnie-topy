@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний кинотоп: 140 фильмов и мультфильмов по 100-балльной системе</title>
+<meta name="description" content="Шесть новогодних топов: фильмы и мультфильмы СССР, России и зарубежные. Баллы по 100-балльной системе: оценки зрителей, известность, новогодность и традиция.">
+<meta property="og:title" content="Новогодний кинотоп — 140 фильмов и мультфильмов">
+<meta property="og:description" content="СССР, Россия, мир: топы по 100-балльной системе">
+<meta property="og:image" content="posters/77331.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="garland" id="garland" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="kicker">СССР · Россия · весь мир</p>
+    <h1><span class="h1-a">Новогодний</span> <span class="h1-b">кинотоп</span></h1>
+    <p class="lead">140 фильмов и мультфильмов, которые создают новогоднее настроение. Каждому — баллы по 100-балльной системе: что думают зрители, насколько картина известна, сколько в ней Нового года и как давно она стала традицией.</p>
+    <div class="countdown" id="countdown" aria-live="polite">
+      <span class="cd-label">До Нового 2027 года</span>
+      <div class="cd-boxes">
+        <div><b id="cd-d">–</b><small>дней</small></div>
+        <div><b id="cd-h">–</b><small>часов</small></div>
+        <div><b id="cd-m">–</b><small>минут</small></div>
+        <div><b id="cd-s">–</b><small>секунд</small></div>
+      </div>
+    </div>
+    <a class="hero-btn" href="#tops">Смотреть топы ↓</a>
+  </div>
+  <div class="hills" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0 110 C 180 40 360 150 560 90 S 900 30 1080 95 S 1320 70 1440 80 V160 H0Z" fill="#eef4ff"/><path d="M0 130 C 240 90 420 150 700 120 S 1150 90 1440 125 V160 H0Z" fill="#ffffff"/></svg>
+  </div>
+</header>
+
+<nav class="tabs-wrap" id="tops" aria-label="Разделы">
+  <div class="tabs" role="tablist" id="tabs"></div>
+</nav>
+
+<main>
+  <section class="list-head" id="list-head">
+    <div>
+      <h2 id="list-title"></h2>
+      <p><span id="list-desc"></span> <a class="how-jump" href="#how">Как считали баллы ↓</a></p>
+    </div>
+    <div class="tools">
+      <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Найти в этом топе" autocomplete="off"></label>
+      <div class="sort" role="group" aria-label="Порядок">
+        <button data-sort="score" class="on">По баллам</button>
+        <button data-sort="year">По году</button>
+        <button data-sort="z">По оценке зрителей</button>
+      </div>
+    </div>
+  </section>
+  <div class="podium" id="podium"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Ничего не нашлось. Попробуйте другое слово.</p>
+
+  <section class="how" id="how">
+    <h2>Как считали баллы</h2>
+    <p class="how-lead">Сто баллов складываются из четырёх частей. Две из них — точные цифры Кинопоиска, две — оценка новогоднего духа по сюжету, опросам и телепрограмме.</p>
+    <div class="how-grid">
+      <div class="how-card c-z"><b>до 30</b><h3>Зрители</h3><p>Оценка на Кинопоиске: 6 и ниже — 0 баллов, 9 и выше — 30, между ними поровну. Если на Кинопоиске меньше 50 оценок — берём IMDb.</p></div>
+      <div class="how-card c-i"><b>до 15</b><h3>Известность</h3><p>Сколько людей поставили оценку: тысяча — 0 баллов, десять тысяч — 5, сто тысяч — 10, миллион — 15.</p></div>
+      <div class="how-card c-n"><b>до 35</b><h3>Новогодность</h3><p>Сколько в картине Нового года и Рождества: всё действие в праздник — 35, праздник — большая часть сюжета — 28, заметная новогодняя сцена — 20, зима, сказка и праздничный дух — 12, без новогоднего сюжета — 5–8. Проверено по сюжету.</p></div>
+      <div class="how-card c-t"><b>до 20</b><h3>Традиция</h3><p>Насколько фильм стал частью праздника: опросы ВЦИОМ 2021 и 2025, КИОН 2025, ежегодные показы по ТВ на каникулах, подборки Кинопоиска.</p></div>
+    </div>
+    <div class="notes">
+      <h3>Важно знать</h3>
+      <ul>
+        <li>«Новогодность» и «Традиция» — экспертная оценка: точной меры для них нет. Зато она одинакова для всех списков, а цифры зрителей — настоящие.</li>
+        <li>В советский топ вошли и любимые праздничные комедии без новогоднего сюжета («Иван Васильевич меняет профессию», «Бриллиантовая рука»): их смотрят каждый Новый год, и в опросах ВЦИОМ они рядом с «Иронией судьбы». Новогодность у них низкая, поэтому они ниже настоящих новогодних фильмов с похожей оценкой зрителей.</li>
+        <li>У новогоднего выпуска «Ну, погоди!» и серии «Маши и Медведя» нет своей оценки на Кинопоиске — взята оценка всего сериала (на карточке есть пометка).</li>
+        <li>У телефильмов «Личная жизнь Деда Мороза» и «На два часа раньше» оценок зрителей нет — за «Зрителей» и «Известность» у них 0.</li>
+        <li>Оценки и число голосов — на 1 декабря 2026 года. При равных баллах выше тот, кого выше оценили зрители.</li>
+      </ul>
+      <h3>Источники</h3>
+      <ul class="src">
+        <li>Опрос ВЦИОМ, декабрь 2021: <a href="https://news.ru/society/vciom-nazval-lyubimye-novogodnie-filmy-rossiyan" target="_blank" rel="noopener">news.ru</a></li>
+        <li>Опрос ВЦИОМ, декабрь 2025: <a href="https://kino.mail.ru/news/111926-vtsiom-sovetskie-filmyi-sozdayut-novogodnee-nastroenie-bolshinstvu-rossiyan/" target="_blank" rel="noopener">kino.mail.ru</a></li>
+        <li>Опрос КИОН и Sidorin Lab, декабрь 2025: <a href="https://www.rbc.ru/life/news/694a6c7f9a7947d1781da071" target="_blank" rel="noopener">РБК</a></li>
+        <li>Подборки Кинопоиска: <a href="https://www.kinopoisk.ru/lists/movies/theme_ny_animation/" target="_blank" rel="noopener">новогодние мультфильмы</a>; Кино-Театр.ру: <a href="https://www.kino-teatr.ru/movie/collection/otechestvennye-novogodnie-mulitfilmy/m2/" target="_blank" rel="noopener">отечественные новогодние мультфильмы</a></li>
+        <li>Категории Википедии «Новогодние фильмы / телефильмы / мультфильмы СССР и России»; год и режиссёр — Wikidata; сюжеты сверены с TMDB.</li>
+        <li>Оценки и число голосов — Кинопоиск и IMDb; постеры — Кинопоиск.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>С наступающим Новым годом! 🎄 Подборка составлена 1 декабря 2026 года.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
